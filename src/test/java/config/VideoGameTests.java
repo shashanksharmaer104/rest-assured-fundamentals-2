@@ -6,6 +6,14 @@ import static io.restassured.RestAssured.*;
 
 public class VideoGameTests extends VideoGameConfig {
 
+    String gameBodyJSON = "{\n" +
+            "  \"category\": \"Platform\",\n" +
+            "  \"name\": \"ABC\",\n" +
+            "  \"rating\": \"Mature\",\n" +
+            "  \"releaseDate\": \"2012-05-04\",\n" +
+            "  \"reviewScore\": 85\n" +
+            "}";
+
     @Test
     public void getAllGames() {
         given()
@@ -16,14 +24,6 @@ public class VideoGameTests extends VideoGameConfig {
 
     @Test
     public void createNewGameByJSON() {
-        String gameBodyJSON = "{\n" +
-                "  \"category\": \"Platform\",\n" +
-                "  \"name\": \"ABC\",\n" +
-                "  \"rating\": \"Mature\",\n" +
-                "  \"releaseDate\": \"2012-05-04\",\n" +
-                "  \"reviewScore\": 85\n" +
-                "}";
-
         given()
                 .body(gameBodyJSON)
         .when()
@@ -49,6 +49,24 @@ public class VideoGameTests extends VideoGameConfig {
                 //.accept("application/xml") //different way for response header
         .when()
                 .post(VideoGameEndpoints.ALL_VIDEO_GAMES)
+        .then();
+    }
+
+    @Test
+    public void updateGame() {
+        given()
+                .body(gameBodyJSON)
+        .when()
+                .put("/videogame/1")
+        .then();
+    }
+
+    @Test
+    public void deleteGame() {
+        given()
+                .accept("text/plain")
+        .when()
+                .delete("/videogame/8")
         .then();
     }
 
