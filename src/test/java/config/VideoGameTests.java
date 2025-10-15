@@ -70,4 +70,13 @@ public class VideoGameTests extends VideoGameConfig {
         .then();
     }
 
+    @Test
+    public void getSingleGame() {
+        given()
+                .pathParam("videoGameId", 5)
+        .when()
+                .get(VideoGameEndpoints.SINGLE_VIDEO_GAME)
+        .then();
+    }
+
 }
